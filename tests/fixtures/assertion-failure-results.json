@@ -1,0 +1,383 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/repo/node_modules/playwright/cli.js",
+      "test",
+      "--project=chromium",
+      "tests/ui/search.spec.ts"
+    ],
+    "configFile": "/repo/playwright.config.ts",
+    "rootDir": "/repo/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "/repo/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/repo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "/repo/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/repo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/repo/tests/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/repo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/repo/tests/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/repo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/repo/tests/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/repo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-safari",
+        "name": "mobile-safari",
+        "testDir": "/repo/tests/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/repo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "a11y",
+        "name": "a11y",
+        "testDir": "/repo/tests/a11y",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "reports/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "reports/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "reports/junit.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": {
+      "command": "node demo-app/server.js",
+      "url": "http://localhost:3000/api/health",
+      "reuseExistingServer": true,
+      "timeout": 15000
+    }
+  },
+  "suites": [
+    {
+      "title": "ui/search.spec.ts",
+      "file": "ui/search.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Flight search",
+          "file": "ui/search.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "shows available flights for a route",
+              "ok": false,
+              "tags": [
+                "smoke"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5951,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#result-count')\nExpected: \u001b[32m\"\u001b[7m3\u001b[27m flight(s) found\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m2\u001b[27m flight(s) found\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#result-count') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#result-count')\u001b[22m\n\u001b[2m    14 × locator resolved to <p id=\"result-count\" aria-live=\"polite\">2 flight(s) found</p>\u001b[22m\n\u001b[2m       - unexpected value \"2 flight(s) found\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#result-count')\nExpected: \u001b[32m\"\u001b[7m3\u001b[27m flight(s) found\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m2\u001b[27m flight(s) found\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#result-count') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#result-count')\u001b[22m\n\u001b[2m    14 × locator resolved to <p id=\"result-count\" aria-live=\"polite\">2 flight(s) found</p>\u001b[22m\n\u001b[2m       - unexpected value \"2 flight(s) found\"\u001b[22m\n\n    at /repo/tests/ui/search.spec.ts:8:38",
+                        "location": {
+                          "file": "/repo/tests/ui/search.spec.ts",
+                          "column": 38,
+                          "line": 8
+                        },
+                        "snippet": "   6 |     await search.search(ROUTES.withSeats.from, ROUTES.withSeats.to);\n   7 |\n>  8 |     await expect(search.resultCount).toHaveText('3 flight(s) found');\n     |                                      ^\n   9 |     await expect(search.results).toHaveCount(2);\n  10 |     await expect(search.flight(ROUTES.withSeats.flightId)).toContainText(`AED ${ROUTES.withSeats.price}`);\n  11 |   });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/ui/search.spec.ts",
+                            "column": 38,
+                            "line": 8
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#result-count')\nExpected: \u001b[32m\"\u001b[7m3\u001b[27m flight(s) found\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m2\u001b[27m flight(s) found\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#result-count') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#result-count')\u001b[22m\n\u001b[2m    14 × locator resolved to <p id=\"result-count\" aria-live=\"polite\">2 flight(s) found</p>\u001b[22m\n\u001b[2m       - unexpected value \"2 flight(s) found\"\u001b[22m\n\n\n   6 |     await search.search(ROUTES.withSeats.from, ROUTES.withSeats.to);\n   7 |\n>  8 |     await expect(search.resultCount).toHaveText('3 flight(s) found');\n     |                                      ^\n   9 |     await expect(search.results).toHaveCount(2);\n  10 |     await expect(search.flight(ROUTES.withSeats.flightId)).toContainText(`AED ${ROUTES.withSeats.price}`);\n  11 |   });\n    at /repo/tests/ui/search.spec.ts:8:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:23:06.055Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/repo/test-results/search-Flight-search-shows-available-flights-for-a-route-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/repo/test-results/search-Flight-search-shows-available-flights-for-a-route-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/search-Flight-search-shows-available-flights-for-a-route-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/repo/test-results/search-Flight-search-shows-available-flights-for-a-route-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/ui/search.spec.ts",
+                        "column": 38,
+                        "line": 8
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a088064de9fe351eef5f-695b65880027e4889fb0",
+              "file": "ui/search.spec.ts",
+              "line": 5,
+              "column": 7
+            },
+            {
+              "title": "sold-out flight cannot be selected",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 672,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:23:12.721Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a088064de9fe351eef5f-5b4dbf6fc6a7095b2715",
+              "file": "ui/search.spec.ts",
+              "line": 13,
+              "column": 7
+            },
+            {
+              "title": "route with no flights shows zero results",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 544,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:23:13.516Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a088064de9fe351eef5f-24f43a608e55557cde1c",
+              "file": "ui/search.spec.ts",
+              "line": 19,
+              "column": 7
+            },
+            {
+              "title": "same origin and destination is rejected",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 479,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:23:14.072Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a088064de9fe351eef5f-2c1318d3e0f5359b6311",
+              "file": "ui/search.spec.ts",
+              "line": 26,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T18:23:05.437Z",
+    "duration": 9184.102,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

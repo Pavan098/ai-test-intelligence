@@ -1,0 +1,851 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/repo/node_modules/playwright/cli.js",
+      "test"
+    ],
+    "configFile": "/repo/playwright.config.ts",
+    "rootDir": "/repo",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/repo/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/repo",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 8000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "mixed-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "tests/mixed.spec.ts",
+      "file": "tests/mixed.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Checkout",
+          "file": "tests/mixed.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "total shows price for two seats",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 8000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1642,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"AED 250\u001b[7m0\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"AED \u001b[7m1\u001b[27m250\"\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    16 × locator resolved to <p id=\"total\">AED 1250</p>\u001b[22m\n\u001b[2m       - unexpected value \"AED 1250\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"AED 250\u001b[7m0\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"AED \u001b[7m1\u001b[27m250\"\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    16 × locator resolved to <p id=\"total\">AED 1250</p>\u001b[22m\n\u001b[2m       - unexpected value \"AED 1250\"\u001b[22m\n\n    at /repo/tests/mixed.spec.ts:7:42",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 42,
+                          "line": 7
+                        },
+                        "snippet": "   5 |   test('total shows price for two seats', async ({ page }) => {\n   6 |     await page.setContent(html);\n>  7 |     await expect(page.locator('#total')).toHaveText('AED 2500');           // product bug\n     |                                          ^\n   8 |   });\n   9 |   test('pay button opens payment', async ({ page }) => {\n  10 |     await page.setContent(html);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 42,
+                            "line": 7
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"AED 250\u001b[7m0\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"AED \u001b[7m1\u001b[27m250\"\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    16 × locator resolved to <p id=\"total\">AED 1250</p>\u001b[22m\n\u001b[2m       - unexpected value \"AED 1250\"\u001b[22m\n\n\n   5 |   test('total shows price for two seats', async ({ page }) => {\n   6 |     await page.setContent(html);\n>  7 |     await expect(page.locator('#total')).toHaveText('AED 2500');           // product bug\n     |                                          ^\n   8 |   });\n   9 |   test('pay button opens payment', async ({ page }) => {\n  10 |     await page.setContent(html);\n    at /repo/tests/mixed.spec.ts:7:42"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:25:54.499Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Checkout-total-shows-price-for-two-seats/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 42,
+                        "line": 7
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1626,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"AED 250\u001b[7m0\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"AED \u001b[7m1\u001b[27m250\"\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    16 × locator resolved to <p id=\"total\">AED 1250</p>\u001b[22m\n\u001b[2m       - unexpected value \"AED 1250\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"AED 250\u001b[7m0\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"AED \u001b[7m1\u001b[27m250\"\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    16 × locator resolved to <p id=\"total\">AED 1250</p>\u001b[22m\n\u001b[2m       - unexpected value \"AED 1250\"\u001b[22m\n\n    at /repo/tests/mixed.spec.ts:7:42",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 42,
+                          "line": 7
+                        },
+                        "snippet": "   5 |   test('total shows price for two seats', async ({ page }) => {\n   6 |     await page.setContent(html);\n>  7 |     await expect(page.locator('#total')).toHaveText('AED 2500');           // product bug\n     |                                          ^\n   8 |   });\n   9 |   test('pay button opens payment', async ({ page }) => {\n  10 |     await page.setContent(html);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 42,
+                            "line": 7
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"AED 250\u001b[7m0\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"AED \u001b[7m1\u001b[27m250\"\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    16 × locator resolved to <p id=\"total\">AED 1250</p>\u001b[22m\n\u001b[2m       - unexpected value \"AED 1250\"\u001b[22m\n\n\n   5 |   test('total shows price for two seats', async ({ page }) => {\n   6 |     await page.setContent(html);\n>  7 |     await expect(page.locator('#total')).toHaveText('AED 2500');           // product bug\n     |                                          ^\n   8 |   });\n   9 |   test('pay button opens payment', async ({ page }) => {\n  10 |     await page.setContent(html);\n    at /repo/tests/mixed.spec.ts:7:42"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-28T18:25:56.786Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Checkout-total-shows-price-for-two-seats-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 42,
+                        "line": 7
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "093913968e6b78cc8f3a-6581f09f8f49d45230c9",
+              "file": "tests/mixed.spec.ts",
+              "line": 5,
+              "column": 7
+            },
+            {
+              "title": "pay button opens payment",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 8000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 152,
+                      "error": {
+                        "message": "Error: locator.click: Error: strict mode violation: locator('button').filter({ hasText: 'Pay' }) resolved to 2 elements:\n    1) <button>Pay</button> aka getByRole('button', { name: 'Pay', exact: true })\n    2) <button>Pay later</button> aka getByRole('button', { name: 'Pay later' })\n\nCall log:\n\u001b[2m  - waiting for locator('button').filter({ hasText: 'Pay' })\u001b[22m\n",
+                        "stack": "Error: locator.click: Error: strict mode violation: locator('button').filter({ hasText: 'Pay' }) resolved to 2 elements:\n    1) <button>Pay</button> aka getByRole('button', { name: 'Pay', exact: true })\n    2) <button>Pay later</button> aka getByRole('button', { name: 'Pay later' })\n\nCall log:\n\u001b[2m  - waiting for locator('button').filter({ hasText: 'Pay' })\u001b[22m\n\n    at /repo/tests/mixed.spec.ts:11:54",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 54,
+                          "line": 11
+                        },
+                        "snippet": "   9 |   test('pay button opens payment', async ({ page }) => {\n  10 |     await page.setContent(html);\n> 11 |     await page.locator('button', { hasText: 'Pay' }).click({ timeout: 1500 }); // strict mode -> test issue\n     |                                                      ^\n  12 |   });\n  13 |   test('promo banner is visible', async ({ page }) => {\n  14 |     await page.setContent(html);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 54,
+                            "line": 11
+                          },
+                          "message": "Error: locator.click: Error: strict mode violation: locator('button').filter({ hasText: 'Pay' }) resolved to 2 elements:\n    1) <button>Pay</button> aka getByRole('button', { name: 'Pay', exact: true })\n    2) <button>Pay later</button> aka getByRole('button', { name: 'Pay later' })\n\nCall log:\n\u001b[2m  - waiting for locator('button').filter({ hasText: 'Pay' })\u001b[22m\n\n\n   9 |   test('pay button opens payment', async ({ page }) => {\n  10 |     await page.setContent(html);\n> 11 |     await page.locator('button', { hasText: 'Pay' }).click({ timeout: 1500 }); // strict mode -> test issue\n     |                                                      ^\n  12 |   });\n  13 |   test('promo banner is visible', async ({ page }) => {\n  14 |     await page.setContent(html);\n    at /repo/tests/mixed.spec.ts:11:54"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:25:58.980Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Checkout-pay-button-opens-payment/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 54,
+                        "line": 11
+                      }
+                    },
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 195,
+                      "error": {
+                        "message": "Error: locator.click: Error: strict mode violation: locator('button').filter({ hasText: 'Pay' }) resolved to 2 elements:\n    1) <button>Pay</button> aka getByRole('button', { name: 'Pay', exact: true })\n    2) <button>Pay later</button> aka getByRole('button', { name: 'Pay later' })\n\nCall log:\n\u001b[2m  - waiting for locator('button').filter({ hasText: 'Pay' })\u001b[22m\n",
+                        "stack": "Error: locator.click: Error: strict mode violation: locator('button').filter({ hasText: 'Pay' }) resolved to 2 elements:\n    1) <button>Pay</button> aka getByRole('button', { name: 'Pay', exact: true })\n    2) <button>Pay later</button> aka getByRole('button', { name: 'Pay later' })\n\nCall log:\n\u001b[2m  - waiting for locator('button').filter({ hasText: 'Pay' })\u001b[22m\n\n    at /repo/tests/mixed.spec.ts:11:54",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 54,
+                          "line": 11
+                        },
+                        "snippet": "   9 |   test('pay button opens payment', async ({ page }) => {\n  10 |     await page.setContent(html);\n> 11 |     await page.locator('button', { hasText: 'Pay' }).click({ timeout: 1500 }); // strict mode -> test issue\n     |                                                      ^\n  12 |   });\n  13 |   test('promo banner is visible', async ({ page }) => {\n  14 |     await page.setContent(html);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 54,
+                            "line": 11
+                          },
+                          "message": "Error: locator.click: Error: strict mode violation: locator('button').filter({ hasText: 'Pay' }) resolved to 2 elements:\n    1) <button>Pay</button> aka getByRole('button', { name: 'Pay', exact: true })\n    2) <button>Pay later</button> aka getByRole('button', { name: 'Pay later' })\n\nCall log:\n\u001b[2m  - waiting for locator('button').filter({ hasText: 'Pay' })\u001b[22m\n\n\n   9 |   test('pay button opens payment', async ({ page }) => {\n  10 |     await page.setContent(html);\n> 11 |     await page.locator('button', { hasText: 'Pay' }).click({ timeout: 1500 }); // strict mode -> test issue\n     |                                                      ^\n  12 |   });\n  13 |   test('promo banner is visible', async ({ page }) => {\n  14 |     await page.setContent(html);\n    at /repo/tests/mixed.spec.ts:11:54"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-28T18:25:59.755Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Checkout-pay-button-opens-payment-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 54,
+                        "line": 11
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "093913968e6b78cc8f3a-fd8216b44dff26481fea",
+              "file": "tests/mixed.spec.ts",
+              "line": 9,
+              "column": 7
+            },
+            {
+              "title": "promo banner is visible",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 8000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1614,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#promo-banner')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#promo-banner') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#promo-banner')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#promo-banner')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#promo-banner') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#promo-banner')\u001b[22m\n\n    at /repo/tests/mixed.spec.ts:15:49",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 49,
+                          "line": 15
+                        },
+                        "snippet": "  13 |   test('promo banner is visible', async ({ page }) => {\n  14 |     await page.setContent(html);\n> 15 |     await expect(page.locator('#promo-banner')).toBeVisible();             // locator never found\n     |                                                 ^\n  16 |   });\n  17 |   test('seat map loads', async ({ page }, info) => {\n  18 |     await page.setContent(html);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 49,
+                            "line": 15
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#promo-banner')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#promo-banner') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#promo-banner')\u001b[22m\n\n\n  13 |   test('promo banner is visible', async ({ page }) => {\n  14 |     await page.setContent(html);\n> 15 |     await expect(page.locator('#promo-banner')).toBeVisible();             // locator never found\n     |                                                 ^\n  16 |   });\n  17 |   test('seat map loads', async ({ page }, info) => {\n  18 |     await page.setContent(html);\n    at /repo/tests/mixed.spec.ts:15:49"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:26:00.573Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Checkout-promo-banner-is-visible/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 49,
+                        "line": 15
+                      }
+                    },
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1609,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#promo-banner')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#promo-banner') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#promo-banner')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#promo-banner')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#promo-banner') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#promo-banner')\u001b[22m\n\n    at /repo/tests/mixed.spec.ts:15:49",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 49,
+                          "line": 15
+                        },
+                        "snippet": "  13 |   test('promo banner is visible', async ({ page }) => {\n  14 |     await page.setContent(html);\n> 15 |     await expect(page.locator('#promo-banner')).toBeVisible();             // locator never found\n     |                                                 ^\n  16 |   });\n  17 |   test('seat map loads', async ({ page }, info) => {\n  18 |     await page.setContent(html);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 49,
+                            "line": 15
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#promo-banner')\nExpected: visible\nTimeout: 1500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#promo-banner') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for locator('#promo-banner')\u001b[22m\n\n\n  13 |   test('promo banner is visible', async ({ page }) => {\n  14 |     await page.setContent(html);\n> 15 |     await expect(page.locator('#promo-banner')).toBeVisible();             // locator never found\n     |                                                 ^\n  16 |   });\n  17 |   test('seat map loads', async ({ page }, info) => {\n  18 |     await page.setContent(html);\n    at /repo/tests/mixed.spec.ts:15:49"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-28T18:26:02.767Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Checkout-promo-banner-is-visible-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 49,
+                        "line": 15
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "093913968e6b78cc8f3a-7610dc4a17181a951485",
+              "file": "tests/mixed.spec.ts",
+              "line": 13,
+              "column": 7
+            },
+            {
+              "title": "seat map loads",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 8000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 184,
+                      "error": {
+                        "message": "Error: race on first attempt\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: race on first attempt\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /repo/tests/mixed.spec.ts:19:49",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 49,
+                          "line": 19
+                        },
+                        "snippet": "  17 |   test('seat map loads', async ({ page }, info) => {\n  18 |     await page.setContent(html);\n> 19 |     expect(info.retry, 'race on first attempt').toBeGreaterThan(0);        // flaky\n     |                                                 ^\n  20 |   });\n  21 | });\n  22 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 49,
+                            "line": 19
+                          },
+                          "message": "Error: race on first attempt\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  17 |   test('seat map loads', async ({ page }, info) => {\n  18 |     await page.setContent(html);\n> 19 |     expect(info.retry, 'race on first attempt').toBeGreaterThan(0);        // flaky\n     |                                                 ^\n  20 |   });\n  21 | });\n  22 |\n    at /repo/tests/mixed.spec.ts:19:49"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:26:05.012Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Checkout-seat-map-loads/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 49,
+                        "line": 19
+                      }
+                    },
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 115,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-28T18:26:05.832Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "093913968e6b78cc8f3a-fac65598751d4834ee95",
+              "file": "tests/mixed.spec.ts",
+              "line": 17,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "Payments API",
+          "file": "tests/mixed.spec.ts",
+          "line": 23,
+          "column": 6,
+          "specs": [
+            {
+              "title": "gateway is reachable",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 8000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 17,
+                      "error": {
+                        "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:9\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:9/api/pay\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.23\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                        "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:9\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:9/api/pay\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.23\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at /repo/tests/mixed.spec.ts:25:19",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 19,
+                          "line": 25
+                        },
+                        "snippet": "  23 | test.describe('Payments API', () => {\n  24 |   test('gateway is reachable', async ({ request }) => {\n> 25 |     await request.get('http://127.0.0.1:9/api/pay');                        // ECONNREFUSED -> env\n     |                   ^\n  26 |   });\n  27 |   test('refund returns 200', async () => {\n  28 |     const status = 500;"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 19,
+                            "line": 25
+                          },
+                          "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:9\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:9/api/pay\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.23\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n  23 | test.describe('Payments API', () => {\n  24 |   test('gateway is reachable', async ({ request }) => {\n> 25 |     await request.get('http://127.0.0.1:9/api/pay');                        // ECONNREFUSED -> env\n     |                   ^\n  26 |   });\n  27 |   test('refund returns 200', async () => {\n  28 |     const status = 500;\n    at /repo/tests/mixed.spec.ts:25:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:26:06.085Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Payments-API-gateway-is-reachable/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 19,
+                        "line": 25
+                      }
+                    },
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 29,
+                      "error": {
+                        "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:9\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:9/api/pay\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.23\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                        "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:9\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:9/api/pay\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.23\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at /repo/tests/mixed.spec.ts:25:19",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 19,
+                          "line": 25
+                        },
+                        "snippet": "  23 | test.describe('Payments API', () => {\n  24 |   test('gateway is reachable', async ({ request }) => {\n> 25 |     await request.get('http://127.0.0.1:9/api/pay');                        // ECONNREFUSED -> env\n     |                   ^\n  26 |   });\n  27 |   test('refund returns 200', async () => {\n  28 |     const status = 500;"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 19,
+                            "line": 25
+                          },
+                          "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:9\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:9/api/pay\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.23\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n  23 | test.describe('Payments API', () => {\n  24 |   test('gateway is reachable', async ({ request }) => {\n> 25 |     await request.get('http://127.0.0.1:9/api/pay');                        // ECONNREFUSED -> env\n     |                   ^\n  26 |   });\n  27 |   test('refund returns 200', async () => {\n  28 |     const status = 500;\n    at /repo/tests/mixed.spec.ts:25:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-28T18:26:06.657Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Payments-API-gateway-is-reachable-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 19,
+                        "line": 25
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "093913968e6b78cc8f3a-62365ff68b12b6e58abc",
+              "file": "tests/mixed.spec.ts",
+              "line": 24,
+              "column": 7
+            },
+            {
+              "title": "refund returns 200",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 8000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 12,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m500\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n    at /repo/tests/mixed.spec.ts:29:20",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 20,
+                          "line": 29
+                        },
+                        "snippet": "  27 |   test('refund returns 200', async () => {\n  28 |     const status = 500;\n> 29 |     expect(status).toBe(200);                                               // 5xx -> product bug\n     |                    ^\n  30 |   });\n  31 |   test('helper builds receipt', async () => {\n  32 |     const helper: any = undefined;"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 20,
+                            "line": 29
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n\n  27 |   test('refund returns 200', async () => {\n  28 |     const status = 500;\n> 29 |     expect(status).toBe(200);                                               // 5xx -> product bug\n     |                    ^\n  30 |   });\n  31 |   test('helper builds receipt', async () => {\n  32 |     const helper: any = undefined;\n    at /repo/tests/mixed.spec.ts:29:20"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:26:07.130Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Payments-API-refund-returns-200/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 20,
+                        "line": 29
+                      }
+                    },
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 8,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m500\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n    at /repo/tests/mixed.spec.ts:29:20",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 20,
+                          "line": 29
+                        },
+                        "snippet": "  27 |   test('refund returns 200', async () => {\n  28 |     const status = 500;\n> 29 |     expect(status).toBe(200);                                               // 5xx -> product bug\n     |                    ^\n  30 |   });\n  31 |   test('helper builds receipt', async () => {\n  32 |     const helper: any = undefined;"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 20,
+                            "line": 29
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n\n  27 |   test('refund returns 200', async () => {\n  28 |     const status = 500;\n> 29 |     expect(status).toBe(200);                                               // 5xx -> product bug\n     |                    ^\n  30 |   });\n  31 |   test('helper builds receipt', async () => {\n  32 |     const helper: any = undefined;\n    at /repo/tests/mixed.spec.ts:29:20"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-28T18:26:07.661Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Payments-API-refund-returns-200-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 20,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "093913968e6b78cc8f3a-830d8c4cf873c20fbd38",
+              "file": "tests/mixed.spec.ts",
+              "line": 27,
+              "column": 7
+            },
+            {
+              "title": "helper builds receipt",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 8000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5,
+                      "error": {
+                        "message": "TypeError: Cannot read properties of undefined (reading 'buildReceipt')",
+                        "stack": "TypeError: Cannot read properties of undefined (reading 'buildReceipt')\n    at /repo/tests/mixed.spec.ts:33:12",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 12,
+                          "line": 33
+                        },
+                        "snippet": "  31 |   test('helper builds receipt', async () => {\n  32 |     const helper: any = undefined;\n> 33 |     helper.buildReceipt();                                                  // TypeError -> test issue\n     |            ^\n  34 |   });\n  35 |   test('happy path', async () => { expect(1).toBe(1); });\n  36 | });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 12,
+                            "line": 33
+                          },
+                          "message": "TypeError: Cannot read properties of undefined (reading 'buildReceipt')\n\n  31 |   test('helper builds receipt', async () => {\n  32 |     const helper: any = undefined;\n> 33 |     helper.buildReceipt();                                                  // TypeError -> test issue\n     |            ^\n  34 |   });\n  35 |   test('happy path', async () => { expect(1).toBe(1); });\n  36 | });\n    at /repo/tests/mixed.spec.ts:33:12"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:26:08.321Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Payments-API-helper-builds-receipt/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 12,
+                        "line": 33
+                      }
+                    },
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6,
+                      "error": {
+                        "message": "TypeError: Cannot read properties of undefined (reading 'buildReceipt')",
+                        "stack": "TypeError: Cannot read properties of undefined (reading 'buildReceipt')\n    at /repo/tests/mixed.spec.ts:33:12",
+                        "location": {
+                          "file": "/repo/tests/mixed.spec.ts",
+                          "column": 12,
+                          "line": 33
+                        },
+                        "snippet": "  31 |   test('helper builds receipt', async () => {\n  32 |     const helper: any = undefined;\n> 33 |     helper.buildReceipt();                                                  // TypeError -> test issue\n     |            ^\n  34 |   });\n  35 |   test('happy path', async () => { expect(1).toBe(1); });\n  36 | });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/tests/mixed.spec.ts",
+                            "column": 12,
+                            "line": 33
+                          },
+                          "message": "TypeError: Cannot read properties of undefined (reading 'buildReceipt')\n\n  31 |   test('helper builds receipt', async () => {\n  32 |     const helper: any = undefined;\n> 33 |     helper.buildReceipt();                                                  // TypeError -> test issue\n     |            ^\n  34 |   });\n  35 |   test('happy path', async () => { expect(1).toBe(1); });\n  36 | });\n    at /repo/tests/mixed.spec.ts:33:12"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-28T18:26:09.009Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/repo/test-results/tests-mixed-Payments-API-helper-builds-receipt-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/tests/mixed.spec.ts",
+                        "column": 12,
+                        "line": 33
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "093913968e6b78cc8f3a-08b157efe6e292340a91",
+              "file": "tests/mixed.spec.ts",
+              "line": 31,
+              "column": 7
+            },
+            {
+              "title": "happy path",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 8000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:26:09.555Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "093913968e6b78cc8f3a-c98e51489897aabf51a8",
+              "file": "tests/mixed.spec.ts",
+              "line": 35,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T18:25:53.986Z",
+    "duration": 15631.319,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 1
+  }
+}
